@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Энергетика будущего: ВИЭ в городской среде — Бугрова Полина, 10А</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #0ea5e9;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+        header .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--primary);
+            color: #6ee7b7;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+        header h1 { font-size: 2.15rem; max-width: 850px; margin: 0 auto 12px; line-height: 1.25; }
+        header p { max-width: 720px; margin: 0 auto 22px; color: #cbd5e1; font-size: 1.05rem; }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.98rem;
+            margin: 4px;
+        }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: var(--secondary); }
+        .btn-secondary:hover { background: #0284c7; }
+        .btn-outline {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 9px 16px;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+        .btn-outline:hover { background: #bae6fd; }
+
+        /* Навигация по вкладкам */
+        nav {
+            background: white;
+            padding: 12px 15px;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tab-btn {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: var(--text);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background: #e2e8f0; }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Контейнер и страницы */
+        .container { max-width: 1100px; margin: 0 auto; padding: 35px 20px; }
+        .page-section { display: none; animation: fadeIn 0.3s ease; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-size: 1.8rem; margin-bottom: 8px; color: #0f172a; }
+        .subtitle { color: var(--muted); margin-bottom: 26px; font-size: 1.02rem; }
+
+        /* Сетки и карточки */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+        .card h3 { margin-bottom: 10px; color: #0f172a; }
+        .stat-num { font-size: 1.85rem; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+
+        /* Схемы SVG */
+        .schema-box {
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* Живая анимация ротора */
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        #rotorBlades {
+            transform-origin: 120px 100px;
+            animation: spin 3s linear infinite;
+        }
+
+        /* Калькулятор */
+        .calc-wrapper {
+            background: white;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            border: 2px solid #d1fae5;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+        select, input[type="range"] { width: 100%; }
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            background: white;
+        }
+        .range-val { float: right; color: var(--primary-dark); font-weight: 700; }
+        .results-panel {
+            background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+            padding: 22px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .res-item {
+            background: white;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .res-item:last-child { margin-bottom: 0; }
+        .res-value { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+
+        /* Таблица оборудования */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: white; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
+        th { background: #0f172a; color: white; font-weight: 600; }
+        tr:hover { background: #f8fafc; }
+
+        .nav-bottom { margin-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 40px;
+            font-size: 0.92rem;
+        }
+        footer strong { color: white; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Индивидуальный проект • Бугрова Полина, 10 «А» • МАОУ «ДОК «Наследие»»</div>
+    <h1>Энергетика будущего: перспективы внедрения ВИЭ в современную городскую среду</h1>
+    <p>Интерактивный веб-ресурс с инженерными схемами и расчетной моделью окупаемости городских микроветряков и фасадных солнечных панелей.</p>
+    <div>
+        <button class="btn" onclick="openTab('tab-schemas')">Изучить схемы ветряков</button>
+        <button class="btn btn-secondary" onclick="openTab('tab-calc')">Открыть калькулятор здания</button>
+    </div>
+</header>
+
+<nav>
+    <button class="tab-btn active" id="btn-tab-problem" onclick="openTab('tab-problem')">1. Актуальность</button>
+    <button class="tab-btn" id="btn-tab-schemas" onclick="openTab('tab-schemas')">2. Схемы микроветряков</button>
+    <button class="tab-btn" id="btn-tab-sim" onclick="openTab('tab-sim')">3. Интерактивный стенд</button>
+    <button class="tab-btn" id="btn-tab-calc" onclick="openTab('tab-calc')">4. Калькулятор здания</button>
+    <button class="tab-btn" id="btn-tab-models" onclick="openTab('tab-models')">5. Модели и применение</button>
+</nav>
+
+<main class="container">
+
+    <!-- РАЗДЕЛ 1: АКТУАЛЬНОСТЬ -->
+    <section id="tab-problem" class="page-section active">
+        <h2>Почему городу пора перейти на альтернативную энергетику?</h2>
+        <p class="subtitle">Сегодня мегаполисы — главные потребители энергии, но современные технологии позволяют превратить сами здания в мини-электростанции.</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="stat-num">~75%</div>
+                <h3>Энергопотребление городов</h3>
+                <p>Мегаполисы потребляют около 75% всей мировой электроэнергии и производят свыше 70% выбросов CO₂, оставаясь зависимыми от дальних ТЭЦ и ЛЭП.</p>
+            </div>
+            <div class="card">
+                <div class="stat-num">Эффект Вентури</div>
+                <h3>Ускорение ветра в застройке</h3>
+                <p>Плотная высотная застройка сжимает воздушные потоки между зданиями, ускоряя ветер в 1,5–2 раза — это бесплатный ресурс на крышах домов.</p>
+            </div>
+            <div class="card">
+                <div class="stat-num">24/7</div>
+                <h3>Гибрид: Ветер + Солнце</h3>
+                <p>В Московской области летом максимум энергии дают фасадные солнечные панели (BIPV), а ночью, осенью и зимой — бесшумные микроветряки.</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+            <h3>Главная идея проекта</h3>
+            <p>Внедрение возобновляемых источников энергии (ВИЭ) в городе не требует вырубки лесов или огромных полей. Вертикально-осевые микроветряки на крышах и солнечные модули на фасадах полностью покрывают общедомовые нужды: освещение подъездов и дворов, работу лифтов, домофонов и зарядных станций.</p>
+        </div>
+
+        <div class="nav-bottom">
+            <span></span>
+            <button class="btn" onclick="openTab('tab-schemas')">Далее: Схемы микроветряков →</button>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: СХЕМЫ МИКРОВЕТРЯКОВ -->
+    <section id="tab-schemas" class="page-section">
+        <h2>Инженерные схемы городских микроветряков</h2>
+        <p class="subtitle">Обычные лопастные ветряки слишком шумные и опасные для города. В урбанистике используют вертикально-осевые турбины (VAWT).</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <span class="tag">Схема №1 • Старт от 2 м/с</span>
+                <h3>Спиральный ротор Савониуса</h3>
+                <div class="schema-box">
+                    <svg width="280" height="185" viewBox="0 0 280 185">
+                        <path d="M15 50 H65 M55 43 L65 50 L55 57" stroke="#0ea5e9" stroke-width="3" fill="none"/>
+                        <path d="M10 95 H70 M60 88 L70 95 L60 102" stroke="#0ea5e9" stroke-width="3" fill="none"/>
+                        <path d="M15 140 H65 M55 133 L65 140 L55 147" stroke="#0ea5e9" stroke-width="3" fill="none"/>
+                        <text x="12" y="33" fill="#0369a1" font-size="12" font-weight="bold">Поток ветра</text>
+                        <rect x="115" y="155" width="70" height="15" rx="3" fill="#475569"/>
+                        <line x1="150" y1="20" x2="150" y2="155" stroke="#334155" stroke-width="5"/>
+                        <path d="M150 28 C115 43, 115 78, 150 93 C185 108, 185 143, 150 153" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M150 28 C185 43, 185 78, 150 93 C115 108, 115 143, 150 153" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round" stroke-dasharray="10,6"/>
+                        <text x="195" y="65" fill="#1e293b" font-size="12">Вогнутые лопасти</text>
+                        <text x="195" y="80" fill="#1e293b" font-size="12">ловят слабый ветер</text>
+                        <text x="195" y="148" fill="#475569" font-size="12">Генератор внизу</text>
+                    </svg>
+                </div>
+                <p><strong>Принцип работы:</strong> Работает за счет разницы давления на вогнутую и выпуклую стороны лопастей. Запускается даже при слабом бризе от <strong>2 м/с</strong>, абсолютно бесшумен и безопасен для птиц.</p>
+            </div>
+
+            <div class="card">
+                <span class="tag">Схема №2 • Высокий КПД</span>
+                <h3>Ортогональный H-ротор Дарье</h3>
+                <div class="schema-box">
+                    <svg width="280" height="185" viewBox="0 0 280 185">
+                        <path d="M15 95 H70 M60 88 L70 95 L60 102" stroke="#0ea5e9" stroke-width="3" fill="none"/>
+                        <text x="12" y="78" fill="#0369a1" font-size="12" font-weight="bold">Ветер с любой стороны</text>
+                        <rect x="120" y="155" width="60" height="15" rx="3" fill="#475569"/>
+                        <line x1="150" y1="25" x2="150" y2="155" stroke="#334155" stroke-width="5"/>
+                        <line x1="100" y1="60" x2="200" y2="60" stroke="#64748b" stroke-width="3"/>
+                        <line x1="100" y1="120" x2="200" y2="120" stroke="#64748b" stroke-width="3"/>
+                        <rect x="95" y="33" width="10" height="110" rx="5" fill="#10b981"/>
+                        <rect x="195" y="33" width="10" height="110" rx="5" fill="#10b981"/>
+                        <rect x="146" y="40" width="8" height="96" rx="4" fill="#059669"/>
+                        <text x="212" y="55" fill="#1e293b" font-size="12">Аэропрофиль</text>
+                        <text x="212" y="70" fill="#1e293b" font-size="12">(подъемная сила)</text>
+                        <text x="212" y="115" fill="#1e293b" font-size="12">Траверса</text>
+                    </svg>
+                </div>
+                <p><strong>Принцип работы:</strong> Лопасти имеют профиль крыла самолета и создают подъемную силу. Не требует поворота на ветер (флюгера), выдает высокий КПД на крышах высотных зданий.</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+            <span class="tag">Схема №3 • Архитектурная интеграция</span>
+            <h3>Эффект Вентури и гибридный фасад (нажмите кнопку для смены режима)</h3>
+            <div style="margin: 10px 0;">
+                <button class="btn btn-outline" onclick="setCityMode('day')">Режим: Ясный день (Солнце + Ветер)</button>
+                <button class="btn btn-outline" onclick="setCityMode('night')">Режим: Ночь и зима (Усиление ветра)</button>
+            </div>
+            <div class="schema-box" id="citySchemaBox">
+                <svg width="680" height="200" viewBox="0 0 680 200">
+                    <circle id="sunIcon" cx="60" cy="35" r="18" fill="#f59e0b"/>
+                    <rect x="130" y="50" width="90" height="140" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <rect class="bipv-win" x="145" y="65" width="20" height="20" fill="#0284c7"/><rect class="bipv-win" x="185" y="65" width="20" height="20" fill="#0284c7"/>
+                    <rect class="bipv-win" x="145" y="100" width="20" height="20" fill="#0284c7"/><rect class="bipv-win" x="185" y="100" width="20" height="20" fill="#0284c7"/>
+                    <rect class="bipv-win" x="145" y="135" width="20" height="20" fill="#0284c7"/><rect class="bipv-win" x="185" y="135" width="20" height="20" fill="#0284c7"/>
+
+                    <rect x="330" y="35" width="100" height="155" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <rect class="bipv-win" x="345" y="50" width="25" height="20" fill="#0284c7"/><rect class="bipv-win" x="390" y="50" width="25" height="20" fill="#0284c7"/>
+                    <rect class="bipv-win" x="345" y="85" width="25" height="20" fill="#0284c7"/><rect class="bipv-win" x="390" y="85" width="25" height="20" fill="#0284c7"/>
+                    <rect class="bipv-win" x="345" y="120" width="25" height="20" fill="#0284c7"/><rect class="bipv-win" x="390" y="120" width="25" height="20" fill="#0284c7"/>
+
+                    <circle cx="175" cy="35" r="12" fill="#10b981"/>
+                    <circle cx="380" cy="20" r="12" fill="#10b981"/>
+                    <circle cx="275" cy="95" r="14" fill="#059669"/>
+
+                    <path d="M15 75 Q95 75, 130 30 T230 25" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6,4"/>
+                    <path d="M15 115 C115 115, 215 95, 275 95 C335 95, 445 115, 570 115" fill="none" stroke="#0284c7" stroke-width="4"/>
+                    <polygon points="570,115 558,109 558,121" fill="#0284c7"/>
+
+                    <text id="modeTitle" x="450" y="75" fill="#059669" font-size="13" font-weight="bold">День: работают и панели, и ветряки</text>
+                    <text x="450" y="100" fill="#10b981" font-size="12">● Зеленые круги — микроветряки на крышах</text>
+                    <text x="450" y="120" fill="#0284c7" font-size="12">■ Синие окна — BIPV-солнечные фасады</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="nav-bottom">
+            <button class="btn btn-outline" onclick="openTab('tab-problem')">← Назад: Актуальность</button>
+            <button class="btn" onclick="openTab('tab-sim')">Далее: Интерактивный стенд →</button>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: ИНТЕРАКТИВНЫЙ СТЕНД -->
+    <section id="tab-sim" class="page-section">
+        <h2>Интерактивный стенд: физика работы микроветряка</h2>
+        <p class="subtitle">Мощность ветрогенератора пропорциональна кубу скорости ветра (P ~ v³). Двигайте ползунок, чтобы увидеть изменение оборотов и мощности.</p>
+
+        <div class="card">
+            <div class="grid-2" style="align-items: center;">
+                <div class="schema-box" style="margin:0;">
+                    <svg width="240" height="200" viewBox="0 0 240 200">
+                        <circle cx="120" cy="100" r="75" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+                        <g id="rotorBlades">
+                            <line x1="120" y1="30" x2="120" y2="170" stroke="#64748b" stroke-width="4"/>
+                            <line x1="59" y1="135" x2="181" y2="65" stroke="#64748b" stroke-width="4"/>
+                            <line x1="59" y1="65" x2="181" y2="135" stroke="#64748b" stroke-width="4"/>
+                            <circle cx="120" cy="30" r="9" fill="#10b981"/>
+                            <circle cx="181" cy="135" r="9" fill="#10b981"/>
+                            <circle cx="59" cy="135" r="9" fill="#10b981"/>
+                        </g>
+                        <circle cx="120" cy="100" r="14" fill="#0f172a"/>
+                    </svg>
+                    <div style="font-size: 0.85rem; color: #475569; margin-top: 5px;">Вид сверху на 3-лопастной вертикальный ротор</div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label>Скорость ветра на крыше: <span class="range-val" id="simSpeedText">5 м/с</span></label>
+                        <input type="range" id="simSpeed" min="2" max="12" step="1" value="5" oninput="updateSim()">
+                    </div>
+                    <div class="res-item" style="background: #f1f5f9;">
+                        <span>Мгновенная мощность 1 турбины:</span>
+                        <span class="res-value" id="simPower">0.51 кВт</span>
+                    </div>
+                    <div class="res-item" style="background: #ecfdf5;">
+                        <span>На что хватит энергии прямо сейчас:</span>
+                        <span style="font-weight: 600; color: #065f46; text-align: right;" id="simUsage">Освещение 2 подъездов и домофоны</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-bottom">
+            <button class="btn btn-outline" onclick="openTab('tab-schemas')">← Назад: Схемы</button>
+            <button class="btn" onclick="openTab('tab-calc')">Далее: Калькулятор здания →</button>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: КАЛЬКУЛЯТОР -->
+    <section id="tab-calc" class="page-section">
+        <h2>Расчетная модель эффективности ВИЭ для здания</h2>
+        <p class="subtitle">Подберите параметры объекта или загрузите готовый расчет для корпуса школы в г.о. Домодедово.</p>
+
+        <div class="calc-wrapper">
+            <button class="btn btn-outline" onclick="loadSchoolPreset()">Загрузить пример: Корпус школы (г.о. Домодедово)</button>
+
+            <div class="grid-2">
+                <div>
+                    <div class="form-group">
+                        <label>Тип городского здания:</label>
+                        <select id="buildingType" onchange="calculate()">
+                            <option value="1.0">Жилой многоквартирный дом (9–16 этажей)</option>
+                            <option value="1.25">Высотный бизнес-центр (20+ этажей)</option>
+                            <option value="0.9">Образовательное учреждение (школа, 4 этажа)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Количество микроветряков (по 3 кВт каждый): <span class="range-val" id="windVal">4 шт.</span></label>
+                        <input type="range" id="windCount" min="0" max="20" value="4" oninput="calculate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Площадь фасадных солнечных панелей (BIPV): <span class="range-val" id="solarVal">100 м²</span></label>
+                        <input type="range" id="solarArea" min="0" max="500" step="10" value="100" oninput="calculate()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Средняя скорость ветра на высоте крыши: <span class="range-val" id="speedVal">5.5 м/с</span></label>
+                        <input type="range" id="windSpeed" min="3.0" max="8.0" step="0.5" value="5.5" oninput="calculate()">
+                    </div>
+                </div>
+
+                <div class="results-panel">
+                    <div class="res-item">
+                        <span>Годовая выработка чистой энергии:</span>
+                        <span class="res-value" id="totalKwh">0 кВт·ч</span>
+                    </div>
+                    <div class="res-item">
+                        <span>Экономия бюджета на электроэнергии:</span>
+                        <span class="res-value" id="moneySaved">0 ₽ / год</span>
+                    </div>
+                    <div class="res-item">
+                        <span>Расчетный срок окупаемости:</span>
+                        <span class="res-value" id="payback">0 лет</span>
+                    </div>
+                    <div class="res-item">
+                        <span>Предотвращенные выбросы CO₂:</span>
+                        <span class="res-value" id="co2Saved">0 т / год</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-bottom">
+            <button class="btn btn-outline" onclick="openTab('tab-sim')">← Назад: Интерактивный стенд</button>
+            <button class="btn" onclick="openTab('tab-models')">Далее: Модели и применение →</button>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: МОДЕЛИ И ПРИМЕНЕНИЕ -->
+    <section id="tab-models" class="page-section">
+        <h2>Технические характеристики оборудования и применение</h2>
+        <p class="subtitle">Сравнительная таблица городских ветрогенераторов и фасадных панелей, заложенных в расчетную модель проекта.</p>
+
+        <div class="card" style="overflow-x: auto; margin-bottom: 25px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тип установки</th>
+                        <th>Мощность</th>
+                        <th>Стартовый ветер / КПД</th>
+                        <th>Уровень шума</th>
+                        <th>Ориентировочная цена</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Вертикальный H-ротор (3 кВт)</strong></td>
+                        <td>3.0 кВт</td>
+                        <td>от 2.5 м/с (КПД ~35%)</td>
+                        <td>до 28 дБ (тише шепота)</td>
+                        <td>~220 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Спиральный ротор Савониуса (1.5 кВт)</strong></td>
+                        <td>1.5 кВт</td>
+                        <td>от 2.0 м/с (КПД ~25%)</td>
+                        <td>до 22 дБ (бесшумный)</td>
+                        <td>~135 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Фасадная панель BIPV (1 м²)</strong></td>
+                        <td>0.18 кВт/м²</td>
+                        <td>КПД 19–21%</td>
+                        <td>0 дБ</td>
+                        <td>~16 000 ₽ / м²</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3>1. Жителям городов и ТСЖ</h3>
+                <p>Помогает оценить, как установка 2–4 микроветряков на крыше многоэтажки снижает общедомовые платежи за свет, лифты и камеры.</p>
+            </div>
+            <div class="card">
+                <h3>2. Администрациям школ и ЖКХ</h3>
+                <p>Позволяет за 1 минуту рассчитать окупаемость гибридной энергоустановки для муниципальных зданий без сложных инженерных программ.</p>
+            </div>
+            <div class="card">
+                <h3>3. Школьникам и студентам</h3>
+                <p>Наглядные схемы роторов и живой стенд помогают разобраться в физике современной городской альтернативной энергетики.</p>
+            </div>
+        </div>
+
+        <div class="nav-bottom">
+            <button class="btn btn-outline" onclick="openTab('tab-calc')">← Назад: Калькулятор</button>
+            <button class="btn" onclick="openTab('tab-problem')">В начало сайта ↺</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Автор проекта: <strong>Бугрова Полина, ученица 10 «А» класса</strong></p>
+    <p>МАОУ «Домодедовский образовательный комплекс «Наследие»» </p>
+</footer>
+
+<script>
+    function openTab(tabId) {
+        const sections = document.querySelectorAll('.page-section');
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        const activeBtn = document.getElementById('btn-' + tabId);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCityMode(mode) {
+        const box = document.getElementById('citySchemaBox');
+        const sun = document.getElementById('sunIcon');
+        const title = document.getElementById('modeTitle');
+        const wins = document.querySelectorAll('.bipv-win');
+
+        if (mode === 'night') {
+            box.style.background = '#1e293b';
+            sun.setAttribute('fill', '#94a3b8');
+            title.textContent = 'Ночь/Зима: солнце спит, ветряки работают на максимум!';
+            title.setAttribute('fill', '#6ee7b7');
+            wins.forEach(w => w.setAttribute('fill', '#334155'));
+        } else {
+            box.style.background = '#f1f5f9';
+            sun.setAttribute('fill', '#f59e0b');
+            title.textContent = 'День: работают и солнечные панели, и ветряки';
+            title.setAttribute('fill', '#059669');
+            wins.forEach(w => w.setAttribute('fill', '#0284c7'));
+        }
+    }
+
+    function updateSim() {
+        const v = parseInt(document.getElementById('simSpeed').value);
+        document.getElementById('simSpeedText').innerText = v + ' м/с';
+
+        const rotor = document.getElementById('rotorBlades');
+        const duration = (15 / v).toFixed(2);
+        rotor.style.animationDuration = duration + 's';
+
+        let power = 3 * Math.pow(v / 9, 3);
+        if (power > 3.5) power = 3.5;
+        document.getElementById('simPower').innerText = power.toFixed(2) + ' кВт';
+
+        let usage = '';
+        if (v <= 3) usage = 'Зарядка аккумуляторов и дежурное освещение';
+        else if (v <= 5) usage = 'Освещение 2 подъездов и работа домофонов';
+        else if (v <= 8) usage = 'Освещение всего двора + камеры наблюдения';
+        else usage = 'Питание лифтового оборудования и зарядка электрокара';
+        document.getElementById('simUsage').innerText = usage;
+    }
+
+    function loadSchoolPreset() {
+        document.getElementById('buildingType').value = "0.9";
+        document.getElementById('windCount').value = 6;
+        document.getElementById('solarArea').value = 160;
+        document.getElementById('windSpeed').value = 5.0;
+        calculate();
+    }
+
+    function calculate() {
+        const coeff = parseFloat(document.getElementById('buildingType').value);
+        const windCount = parseInt(document.getElementById('windCount').value);
+        const solarArea = parseInt(document.getElementById('solarArea').value);
+        const windSpeed = parseFloat(document.getElementById('windSpeed').value);
+
+        document.getElementById('windVal').innerText = windCount + ' шт.';
+        document.getElementById('solarVal').innerText = solarArea + ' м²';
+        document.getElementById('speedVal').innerText = windSpeed.toFixed(1) + ' м/с';
+
+        const speedFactor = Math.pow(windSpeed / 5.5, 3);
+        const windKwh = windCount * 5200 * speedFactor * coeff;
+        const solarKwh = solarArea * 140;
+
+        const totalKwh = Math.round(windKwh + solarKwh);
+        const tariff = 6.8;
+        const moneySaved = Math.round(totalKwh * tariff);
+
+        const totalCost = (windCount * 220000) + (solarArea * 16000);
+        const payback = moneySaved > 0 ? (totalCost / moneySaved).toFixed(1) : 0;
+        const co2Saved = ((totalKwh * 0.45) / 1000).toFixed(1);
+
+        document.getElementById('totalKwh').innerText = totalKwh.toLocaleString('ru-RU') + ' кВт·ч';
+        document.getElementById('moneySaved').innerText = moneySaved.toLocaleString('ru-RU') + ' ₽ / год';
+        document.getElementById('payback').innerText = payback > 0 ? payback + ' лет' : '—';
+        document.getElementById('co2Saved').innerText = co2Saved + ' т / год';
+    }
+
+    updateSim();
+    calculate();
+</script>
+
+</body>
+</html>
